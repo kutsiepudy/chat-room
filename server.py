@@ -1,0 +1,35 @@
+import json
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+messages = []
+
+class ChatHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.startswith("/messages"):
+            after = int(self.path.split("=")[-1]) if "=" in self.path else 0
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(messages[after:]).encode())
+        else:
+            if self.path == "/":
+                self.path = "/index.html"
+            super().do_GET()
+
+    def do_POST(self):
+        if self.path == "/send":
+            length = int(self.headers.get("Content-Length", 0))
+            data = json.loads(self.rfile.read(length).decode())
+            messages.append({
+                "text": data["text"],
+                "sender": data["sender"]
+            })
+            self.send_response(200)
+            self.end_headers()
+
+    def log_message(self, format, *args):
+        pass
+
+if __name__ == "__main__":
+    print("Chat server running on port 8000...")
+    ThreadingHTTPServer(("0.0.0.0", 8000), ChatHandler).serve_forever()
