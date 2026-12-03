@@ -1,4 +1,3 @@
-
 const chatbox = document.getElementById("chatbox");
 const messageBox = document.getElementById("messageBox");
 const sendBtn = document.getElementById("sendMessage");
