@@ -1,0 +1,27 @@
+
+#chatbox {
+  background-color: grey;
+  height: 140px;
+  width: 220px;
+  border: 1px solid black;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 13px;
+  top: 13px;
+  box-sizing: border-box;
+}
+
+#messageBox {
+  position: fixed;
+  top: 160px;
+  left: 13px;
+}
+
+#sendMessage {
+  position: fixed;
+  top: 160px;
+  left: 203px;
+}
