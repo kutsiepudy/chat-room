@@ -31,5 +31,5 @@ class ChatHandler(SimpleHTTPRequestHandler):
         pass
 
 if __name__ == "__main__":
-    print("Chat server running on port 8000...")
-    ThreadingHTTPServer(("0.0.0.0", 8000), ChatHandler).serve_forever()
+    print("Chat server running on port 8080...")
+    ThreadingHTTPServer(("0.0.0.0", 8080), ChatHandler).serve_forever()
