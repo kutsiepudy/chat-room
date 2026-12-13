@@ -9,7 +9,7 @@ class ChatHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/messages"):
             qs = parse_qs(urlparse(self.path).query)
-            after = int(qs.get("after", ["0"])[0])   # was: split("=")[-1], breaks on "?after="
+            after = int(qs.get("after", ["0"])[0])
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
