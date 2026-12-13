@@ -1,4 +1,6 @@
 import json
+import time
+from urllib.parse import urlparse, parse_qs
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 messages = []
@@ -6,7 +8,8 @@ messages = []
 class ChatHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/messages"):
-            after = int(self.path.split("=")[-1]) if "=" in self.path else 0
+            qs = parse_qs(urlparse(self.path).query)
+            after = int(qs.get("after", ["0"])[0])   # was: split("=")[-1], breaks on "?after="
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -21,8 +24,10 @@ class ChatHandler(SimpleHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             data = json.loads(self.rfile.read(length).decode())
             messages.append({
+                "id": len(messages),
                 "text": data["text"],
-                "sender": data["sender"]
+                "sender": data["sender"],
+                "ts": time.time()
             })
             self.send_response(200)
             self.end_headers()
