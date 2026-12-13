@@ -50,3 +50,9 @@
   left: 200px;
   width: 53px;
 }
+
+#status {
+  position: fixed;
+  top: 190px;
+  left: 13px;
+}
