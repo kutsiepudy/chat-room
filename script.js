@@ -36,9 +36,9 @@ function renderMessage(msg) {
   chatbox.scrollTop = chatbox.scrollHeight;
 }
 
-function sendMessage() {
+async function sendMessage() {
   const message = messageBox.value.trim();
-  if (!messge) return;
+  if (!message) return;
 
   messageBox.value = "";
   messageBox.focus();
@@ -46,10 +46,10 @@ function sendMessage() {
   try {
     const res = await fetch("/send", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({text: message, sender: myId})
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: message, sender: myId })
     });
-    if (res.ok) throw new Error("Send Failed");
+    if (!res.ok) throw new Error("Send Failed");
   } catch (err) {
     messageBox.value = message;
     setStatus(false);
