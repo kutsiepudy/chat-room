@@ -38,13 +38,21 @@ function renderMessage(msg) {
 
 function sendMessage() {
   const message = messageBox.value.trim();
-  if (message !== "") {
-    fetch("/send", {
+  if (!messge) return;
+
+  messageBox.value = "";
+  messageBox.focus();
+
+  try {
+    const res = await fetch("/send", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: message, sender: myId })
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text: message, sender: myId})
     });
-    messageBox.value = "";
+    if (res.ok) throw new Error("Send Failed");
+  } catch (err) {
+    messageBox.value = message;
+    setStatus(false);
   }
 }
 
