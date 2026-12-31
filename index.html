@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,13 +9,15 @@
 </head>
 <body>
 
+  <p id="status">Connecting...</p>
+
   <div id="chatbox"></div>
 
   <div id="messageArea">
-    <input id="messageBox" type="text">
+    <input id="messageBox" type="text" placeholder="Message..." autocomplete="off">
     <button id="sendMessage">Send</button>
   </div>
-  <div id="status">Connecting...</div>
+
   <script src="script.js"></script>
 </body>
 </html>
